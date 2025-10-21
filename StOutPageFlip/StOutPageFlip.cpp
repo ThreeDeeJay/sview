@@ -503,7 +503,9 @@ StOutPageFlip::StOutPageFlip(const StHandle<StResourceManager>& theResMgr,
     int aSupportLevelVuzix    = StVuzixSDK::isConnected(aMonitors) ? ST_DEVICE_SUPPORT_PREFER : ST_DEVICE_SUPPORT_NONE;
     const StMonitor aMon = getHigestFreqMonitor(aMonitors);
     if(aMon.getFreqMax() >= 110) {
-        aSupportLevelShutters = ST_DEVICE_SUPPORT_HIGHT;
+        // high frequesncy displays become common nowadays,
+        // and has no correllation with shutter glasses
+        //aSupportLevelShutters = ST_DEVICE_SUPPORT_HIGHT;
     }
 
 #if !defined(__APPLE__)
@@ -851,7 +853,8 @@ bool StOutPageFlip::create() {
 
     // request Quad Buffer
     StWindow::setAttribute(StWinAttr_GlQuadStereo, params.QuadBuffer->getValue() == QUADBUFFER_HARD_OPENGL);
-    if (params.QuadBuffer->getValue() == QUADBUFFER_SOFT) {
+    if (params.QuadBuffer->getValue() == QUADBUFFER_SOFT
+     || params.QuadBuffer->getValue() == QUADBUFFER_HARD_OPENGL) {
         StWindow::setAttribute(StWinAttr_ExclusiveFullScreen, true);
     }
     if(!StWindow::create()) {
